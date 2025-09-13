@@ -31,11 +31,15 @@ create table if not exists dwh_fact_transactions (
 	terminal varchar(128)
 );
 
-CREATE TABLE IF NOT EXISTS dwh_dim_terminals (
+DROP TABLE IF EXISTS dwh_dim_terminals;
+CREATE TABLE dwh_dim_terminals (
 	terminal_id varchar(32) PRIMARY KEY, 
-	terminal_type varchar(32), 
-	terminal_city varchar(128),
-	terminal_address varchar(256)
+    terminal_type varchar(32), 
+    terminal_city varchar(128),
+    terminal_address varchar(256),
+    effective_from timestamp,
+    effective_to timestamp, 
+    deleted_flg integer DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS dwh_fact_passport_blacklist(
